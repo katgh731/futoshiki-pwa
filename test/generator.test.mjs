@@ -10,13 +10,17 @@ function seededRandom(seed) {
   };
 }
 
-const levels = [['easy', 0.65], ['medium', 0.45], ['hard', 0.35]];
+const levels = [
+  ['easy', 0.65], ['medium', 0.45], ['hard', 0.35],
+  ['very-hard', 0.30], ['extreme', 0.25], ['hell', 0.15],
+];
 for (let size = 4; size <= 9; size++) {
   for (const [difficulty, fraction] of levels) {
     test(`${size}×${size} ${difficulty} 出題符合難度及唯一解`, () => {
-      for (const seed of [1, 23, 47]) {
+      const seeds = fraction < 0.35 ? Array.from({ length: 100 }, (_, i) => i + 1) : [1, 23, 47];
+      for (const seed of seeds) {
         const result = generatePuzzle(size, { difficulty, random: seededRandom(seed) });
-        assert.equal(result.status, 'generated');
+        assert.equal(result.status, 'generated', `seed=${seed}`);
         const { puzzle, solution } = result;
         assert.equal(puzzle.size, size);
         assert.equal(result.difficulty, difficulty);

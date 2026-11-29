@@ -4,6 +4,9 @@ const GIVEN_FRACTIONS = new Map([
   ['easy', 0.65],
   ['medium', 0.45],
   ['hard', 0.35],
+  ['very-hard', 0.30],
+  ['extreme', 0.25],
+  ['hell', 0.15],
 ]);
 
 function shuffle(values, random) {
@@ -55,7 +58,7 @@ export function generatePuzzle(size, options = {}) {
   }
   const { difficulty = 'medium', random = Math.random, maxAttempts = 8, maxNodes = 1_000 } = options;
   const fraction = GIVEN_FRACTIONS.get(difficulty);
-  if (fraction === undefined) throw new TypeError('difficulty 必須是 easy、medium 或 hard');
+  if (fraction === undefined) throw new TypeError('difficulty 必須是 easy、medium、hard、very-hard、extreme 或 hell');
   if (typeof random !== 'function') throw new TypeError('random 必須是函式');
   if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1) {
     throw new TypeError('maxAttempts 必須是正安全整數');
