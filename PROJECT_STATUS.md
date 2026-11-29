@@ -50,4 +50,9 @@
 
 - iPhone 實玩回報手寫與擦除動畫節奏合適。棋盤數字限制於格內寬高 80% 以內。專案擁有人試聽後決定全程靜音。已移除寫字音訊程式及預快取項目，填寫與擦除的視覺動畫照常播放。
 
+## 2026-11-29 · 難度擴充
+
+- 新增超難 30%、極難 25%、地獄 15%，預填格數向上取整。所有相鄰不等號及唯一解驗證照常使用。
+- 4×4 至 9×9 的三個新難度各以 100 個固定種子測試，共 1,800 道題全數產出，預填格數正確並重新驗證唯一解。
+
 [OpenAI Codex Cloud 指南](https://help.openai.com/en/articles/20001545-using-codex-cloud) · [GitHub App 安裝指南](https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party)
